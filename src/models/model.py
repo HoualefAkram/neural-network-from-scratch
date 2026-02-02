@@ -115,7 +115,7 @@ class Model:
         else:
             return output_weights, output_biases
 
-    def fit(
+    def fit_numerical(
         self,
         x_train: list[list[float]],
         y_train: list[list[float]],
@@ -144,6 +144,14 @@ class Model:
             )
         mse_after = self.__get_mse(inputs=x_train, outputs=y_train)
         print(f"mse_before: {mse_before}, mse_after: {mse_after}")
+
+    def fit(
+        self,
+        x_train: list[list[float]],
+        y_train: list[list[float]],
+        iterations: int,
+        learning_rate: float,
+    ): ...
 
     def predict(self, x_test: list[float]) -> list[float]:
         # 1- feed the input to the first layer

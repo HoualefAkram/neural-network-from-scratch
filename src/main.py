@@ -3,6 +3,7 @@ from models.model import Model
 from models.layer import Input, Dense
 from models.activation import SoftPlus, Linear
 
+
 x_train = [[0], [1], [2], [4], [7]]
 y_train = [[0], [0], [-1], [-2], [-2]]
 SHOW_GRAPH = True
@@ -15,7 +16,9 @@ model.add_layer(layer=Dense(4, activation=SoftPlus()))  # hidden layer 2
 model.add_layer(layer=Dense(1, activation=Linear()))  # output layer
 
 
-model.fit(x_train=x_train, y_train=y_train, iterations=15000, learning_rate=0.1)
+model.fit_numerical(
+    x_train=x_train, y_train=y_train, iterations=15000, learning_rate=0.1
+)
 
 
 if SHOW_GRAPH:

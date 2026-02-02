@@ -115,7 +115,7 @@ class Model:
         else:
             return output_weights, output_biases
 
-    def fit_numeric(
+    def fit_numerical(
         self,
         x_train: list[list[float]],
         y_train: list[list[float]],
